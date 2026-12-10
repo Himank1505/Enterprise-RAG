@@ -1,0 +1,507 @@
+{
+ "doc_name": "knowledge_base",
+ "line_count": 904,
+ "structure": [
+  {
+   "title": "Meridian Platform - Knowledge Base",
+   "node_id": "0001",
+   "line_num": 1,
+   "nodes": [
+    {
+     "title": "General Overview",
+     "node_id": "0002",
+     "line_num": 11,
+     "nodes": [
+      {
+       "title": "GO-1: Tell me about Meridian",
+       "node_id": "0003",
+       "line_num": 13
+      },
+      {
+       "title": "GO-2: What products make up the platform",
+       "node_id": "0004",
+       "line_num": 29
+      },
+      {
+       "title": "GO-3: What services do you offer alongside the product",
+       "node_id": "0005",
+       "line_num": 41
+      },
+      {
+       "title": "GO-4: Which use cases are you deployed for today",
+       "node_id": "0006",
+       "line_num": 52
+      },
+      {
+       "title": "GO-5: What differentiates Meridian from alternatives",
+       "node_id": "0007",
+       "line_num": 64
+      },
+      {
+       "title": "GO-6: What is the typical size of a deployment",
+       "node_id": "0008",
+       "line_num": 73
+      }
+     ]
+    },
+    {
+     "title": "Product & Capabilities",
+     "node_id": "0009",
+     "line_num": 80,
+     "nodes": [
+      {
+       "title": "PC-1: What channels does Meridian support",
+       "node_id": "0010",
+       "line_num": 82
+      },
+      {
+       "title": "PC-2: Can Meridian handle outbound campaigns",
+       "node_id": "0011",
+       "line_num": 94
+      },
+      {
+       "title": "PC-3: Does the platform support multi-turn conversations with memory",
+       "node_id": "0012",
+       "line_num": 105
+      },
+      {
+       "title": "PC-4: How does handoff to a human agent work",
+       "node_id": "0013",
+       "line_num": 115
+      },
+      {
+       "title": "PC-5: Can it take actions in other systems or only answer questions",
+       "node_id": "0014",
+       "line_num": 128
+      },
+      {
+       "title": "PC-6: What languages are supported",
+       "node_id": "0015",
+       "line_num": 139
+      }
+     ]
+    },
+    {
+     "title": "Conversational AI & Voice",
+     "node_id": "0016",
+     "line_num": 150,
+     "nodes": [
+      {
+       "title": "CV-1: What speech recognition does the platform use",
+       "node_id": "0017",
+       "line_num": 152
+      },
+      {
+       "title": "CV-2: How does the platform handle interruptions and barge-in",
+       "node_id": "0018",
+       "line_num": 163
+      },
+      {
+       "title": "CV-3: What happens when the system does not understand the user",
+       "node_id": "0019",
+       "line_num": 175
+      },
+      {
+       "title": "CV-4: Can the voice be customised",
+       "node_id": "0020",
+       "line_num": 186
+      },
+      {
+       "title": "CV-5: How is latency managed on voice calls",
+       "node_id": "0021",
+       "line_num": 197
+      },
+      {
+       "title": "CV-6: Does the platform detect caller sentiment or frustration",
+       "node_id": "0022",
+       "line_num": 208
+      }
+     ]
+    },
+    {
+     "title": "AI & Technology",
+     "node_id": "0023",
+     "line_num": 218,
+     "nodes": [
+      {
+       "title": "AI-1: What is the overall architecture",
+       "node_id": "0024",
+       "line_num": 220
+      },
+      {
+       "title": "AI-2: Which parts of the stack are built in-house",
+       "node_id": "0025",
+       "line_num": 231
+      },
+      {
+       "title": "AI-3: How much of the system depends on third-party models",
+       "node_id": "0026",
+       "line_num": 242
+      },
+      {
+       "title": "AI-4: Can we use our own models",
+       "node_id": "0027",
+       "line_num": 254
+      },
+      {
+       "title": "AI-5: Can the platform run several models at once",
+       "node_id": "0028",
+       "line_num": 266
+      },
+      {
+       "title": "AI-6: How do you choose the right model for each step",
+       "node_id": "0029",
+       "line_num": 276
+      },
+      {
+       "title": "AI-7: Do you use generative models, traditional machine learning, or both",
+       "node_id": "0030",
+       "line_num": 287
+      },
+      {
+       "title": "AI-8: How do you prevent the system from inventing answers",
+       "node_id": "0031",
+       "line_num": 299
+      },
+      {
+       "title": "AI-9: How do you measure answer quality",
+       "node_id": "0032",
+       "line_num": 313
+      },
+      {
+       "title": "AI-10: How does retrieval work",
+       "node_id": "0033",
+       "line_num": 326
+      },
+      {
+       "title": "AI-11: Why use lexical retrieval rather than embeddings",
+       "node_id": "0034",
+       "line_num": 338
+      },
+      {
+       "title": "AI-12: How are follow-up questions handled",
+       "node_id": "0035",
+       "line_num": 350
+      },
+      {
+       "title": "AI-13: What happens when a query is ambiguous",
+       "node_id": "0036",
+       "line_num": 361
+      }
+     ]
+    },
+    {
+     "title": "Enterprise Integration",
+     "node_id": "0037",
+     "line_num": 372,
+     "nodes": [
+      {
+       "title": "EI-1: How does Meridian integrate with existing systems",
+       "node_id": "0038",
+       "line_num": 374
+      },
+      {
+       "title": "EI-2: Can it work with our telephony infrastructure",
+       "node_id": "0039",
+       "line_num": 384
+      },
+      {
+       "title": "EI-3: What CRM platforms are supported out of the box",
+       "node_id": "0040",
+       "line_num": 395
+      },
+      {
+       "title": "EI-4: How is authentication to downstream systems handled",
+       "node_id": "0041",
+       "line_num": 405
+      },
+      {
+       "title": "EI-5: Can Meridian be deployed in our own environment",
+       "node_id": "0042",
+       "line_num": 415
+      },
+      {
+       "title": "EI-6: How do you handle systems that are slow or unavailable",
+       "node_id": "0043",
+       "line_num": 425
+      },
+      {
+       "title": "EI-7: Is there an API for building on top of the platform",
+       "node_id": "0044",
+       "line_num": 435
+      }
+     ]
+    },
+    {
+     "title": "Customization & Extensibility",
+     "node_id": "0045",
+     "line_num": 445,
+     "nodes": [
+      {
+       "title": "CE-1: Who can build and change conversation flows",
+       "node_id": "0046",
+       "line_num": 447
+      },
+      {
+       "title": "CE-2: Can we add custom logic that the standard steps do not cover",
+       "node_id": "0047",
+       "line_num": 457
+      },
+      {
+       "title": "CE-3: How do we manage different environments",
+       "node_id": "0048",
+       "line_num": 468
+      },
+      {
+       "title": "CE-4: Can the platform be white-labelled",
+       "node_id": "0049",
+       "line_num": 478
+      },
+      {
+       "title": "CE-5: How are the knowledge documents managed",
+       "node_id": "0050",
+       "line_num": 484
+      },
+      {
+       "title": "CE-6: Can different business units have separate configurations",
+       "node_id": "0051",
+       "line_num": 494
+      }
+     ]
+    },
+    {
+     "title": "Data, Security & Privacy",
+     "node_id": "0052",
+     "line_num": 504,
+     "nodes": [
+      {
+       "title": "DS-1: Where is conversation data stored",
+       "node_id": "0053",
+       "line_num": 506
+      },
+      {
+       "title": "DS-2: Is conversation data used to train models",
+       "node_id": "0054",
+       "line_num": 518
+      },
+      {
+       "title": "DS-3: How long is data retained",
+       "node_id": "0055",
+       "line_num": 528
+      },
+      {
+       "title": "DS-4: Can we request deletion of our data",
+       "node_id": "0056",
+       "line_num": 538
+      },
+      {
+       "title": "DS-5: How is sensitive information handled in transcripts",
+       "node_id": "0057",
+       "line_num": 547
+      },
+      {
+       "title": "DS-6: What certifications do you hold",
+       "node_id": "0058",
+       "line_num": 557
+      },
+      {
+       "title": "DS-7: How is access to our deployment controlled",
+       "node_id": "0059",
+       "line_num": 569
+      },
+      {
+       "title": "DS-8: Is data encrypted",
+       "node_id": "0060",
+       "line_num": 579
+      }
+     ]
+    },
+    {
+     "title": "Performance & Reliability",
+     "node_id": "0061",
+     "line_num": 586,
+     "nodes": [
+      {
+       "title": "PR-1: What uptime do you commit to",
+       "node_id": "0062",
+       "line_num": 588
+      },
+      {
+       "title": "PR-2: What response latency should we expect",
+       "node_id": "0063",
+       "line_num": 598
+      },
+      {
+       "title": "PR-3: How many concurrent conversations can the platform handle",
+       "node_id": "0064",
+       "line_num": 608
+      },
+      {
+       "title": "PR-4: What happens during a platform failure",
+       "node_id": "0065",
+       "line_num": 620
+      },
+      {
+       "title": "PR-5: How do you handle traffic spikes",
+       "node_id": "0066",
+       "line_num": 631
+      },
+      {
+       "title": "PR-6: Do you have disaster recovery",
+       "node_id": "0067",
+       "line_num": 642
+      }
+     ]
+    },
+    {
+     "title": "Accuracy & Operations",
+     "node_id": "0068",
+     "line_num": 652,
+     "nodes": [
+      {
+       "title": "AO-1: What accuracy should we expect",
+       "node_id": "0069",
+       "line_num": 654
+      },
+      {
+       "title": "AO-2: How long does it take to reach target accuracy",
+       "node_id": "0070",
+       "line_num": 665
+      },
+      {
+       "title": "AO-3: How do we monitor performance",
+       "node_id": "0071",
+       "line_num": 676
+      },
+      {
+       "title": "AO-4: How do we test changes before they go live",
+       "node_id": "0072",
+       "line_num": 687
+      },
+      {
+       "title": "AO-5: What happens when the knowledge base is wrong or out of date",
+       "node_id": "0073",
+       "line_num": 698
+      },
+      {
+       "title": "AO-6: Who is responsible for ongoing tuning",
+       "node_id": "0074",
+       "line_num": 708
+      }
+     ]
+    },
+    {
+     "title": "Implementation & Support",
+     "node_id": "0075",
+     "line_num": 718,
+     "nodes": [
+      {
+       "title": "IS-1: How long does implementation take",
+       "node_id": "0076",
+       "line_num": 720
+      },
+      {
+       "title": "IS-2: What do you need from us",
+       "node_id": "0077",
+       "line_num": 730
+      },
+      {
+       "title": "IS-3: What training is provided",
+       "node_id": "0078",
+       "line_num": 741
+      },
+      {
+       "title": "IS-4: What support is included",
+       "node_id": "0079",
+       "line_num": 750
+      },
+      {
+       "title": "IS-5: Is there a trial or proof of concept",
+       "node_id": "0080",
+       "line_num": 761
+      },
+      {
+       "title": "IS-6: What happens at the end of the contract",
+       "node_id": "0081",
+       "line_num": 772
+      }
+     ]
+    },
+    {
+     "title": "Cost & Commercial",
+     "node_id": "0082",
+     "line_num": 783,
+     "nodes": [
+      {
+       "title": "CC-1: How is the platform priced",
+       "node_id": "0083",
+       "line_num": 785
+      },
+      {
+       "title": "CC-2: What drives the usage cost",
+       "node_id": "0084",
+       "line_num": 795
+      },
+      {
+       "title": "CC-3: Is there a minimum commitment",
+       "node_id": "0085",
+       "line_num": 807
+      },
+      {
+       "title": "CC-4: Are there volume discounts",
+       "node_id": "0086",
+       "line_num": 817
+      },
+      {
+       "title": "CC-5: What costs are not in the platform and usage fees",
+       "node_id": "0087",
+       "line_num": 823
+      },
+      {
+       "title": "CC-6: How does this compare to building in-house",
+       "node_id": "0088",
+       "line_num": 834
+      },
+      {
+       "title": "CC-7: Are there discounts for non-profit or educational use",
+       "node_id": "0089",
+       "line_num": 846
+      }
+     ]
+    },
+    {
+     "title": "Roadmap & Strategy",
+     "node_id": "0090",
+     "line_num": 851,
+     "nodes": [
+      {
+       "title": "RS-1: What is on the roadmap for the next year",
+       "node_id": "0091",
+       "line_num": 853
+      },
+      {
+       "title": "RS-2: How often do you release",
+       "node_id": "0092",
+       "line_num": 866
+      },
+      {
+       "title": "RS-3: How do customers influence the roadmap",
+       "node_id": "0093",
+       "line_num": 876
+      },
+      {
+       "title": "RS-4: What is your position on model providers changing",
+       "node_id": "0094",
+       "line_num": 883
+      },
+      {
+       "title": "RS-5: What happens if the company is acquired or ceases operation",
+       "node_id": "0095",
+       "line_num": 894
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
