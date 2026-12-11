@@ -4,9 +4,11 @@ Retrieval-augmented generation for conversational Q&A over structured Markdown, 
 small single-purpose functions: twelve pipeline stages over a store layer and a model
 layer.
 
-Retrieval is hand-rolled — BM25 lexical scoring with a hierarchical tree-walk fallback.
-No vector database, no embedding model, no retrieval framework. The store is a SQLite
-file and the model is Claude, so the whole thing runs locally with nothing to host.
+Retrieval is hand-rolled — BM25 lexical scoring with a **PageIndex** fallback: a
+two-level walk of the document's own heading tree, where the model picks a section and
+then an entry within it. No vector database, no embedding model, no retrieval framework.
+The store is a SQLite file and the model is Claude, so the whole thing runs locally with
+nothing to host.
 
 ```bash
 pip install -r requirements.txt
@@ -25,8 +27,13 @@ document, term overlap explains why.
 
 Its weakness is vocabulary mismatch. Ask *"how do you keep it from making stuff up"*
 against a document titled *"How do you prevent the system from inventing answers"* and
-lexical overlap is almost nil. That is what the fallback is for, and why the pipeline is
-two-stage rather than one.
+lexical overlap is almost nil — that query really does score below the threshold here.
+
+PageIndex covers that case. Instead of matching words, it gives the model the corpus's
+heading structure and asks it to navigate: first which section, then which entry inside
+it. Because it reasons over titles rather than scoring term overlap, it finds the entry
+whose *meaning* matches when no words do. It costs two model calls, which is why BM25 is
+tried first and PageIndex only runs when BM25's confidence is low.
 
 The repo measures that gap rather than asserting it — see [Evaluation](#evaluation).
 
@@ -49,8 +56,8 @@ user message
     ├─ 5. BM25 retrieval ────────── score every document (no model call)
     │                               └─ top score > threshold → use it, skip to 7
     │
-    ├─ 6. tree walk (fallback) ──── model picks a section, then an entry within it
-    │                               └─ several plausible → ask for clarification, done
+    ├─ 6. PageIndex walk ────────── fallback: model picks a section, then an entry
+    │     (only if BM25 was weak)   └─ several plausible → ask for clarification, done
     │
     ├─ 7. generate answer ───────── grounded strictly in the retrieved context
     │
@@ -70,8 +77,10 @@ matches the reply against those options and skips retrieval entirely. An unmatch
 is treated as a fresh query rather than trapping the user in a clarification loop.
 
 **The confidence threshold is the main tuning knob.** `BM25_CONFIDENCE_THRESHOLD` decides
-how readily the pipeline abandons lexical scoring and spends a model call on the tree
-walk. It is the one value worth tuning against your own corpus.
+how readily the pipeline abandons lexical scoring and spends model calls on PageIndex. It
+is the one value worth tuning against your own corpus. `debug_path` in every response
+reports which path a query took — `bm25`, `pageindex`, `clarify`, `clarify_answer` — so
+you can see where a bad answer came from.
 
 ## Functions
 
@@ -83,7 +92,7 @@ walk. It is the one value worth tuning against your own corpus.
 | 2 | `rag_tokenize` | Lowercase, split, light suffix stripping |
 | 3 | `rag_bm25_score` | BM25 scoring math — pure, no I/O |
 | 4 | `rag_bm25_retrieve` | Load index, score every document, return top matches |
-| 5 | `rag_pageindex_walk` | Two-level tree walk: section, then entry |
+| 5 | `rag_pageindex_walk` | PageIndex: two-level tree walk, section then entry |
 | 6 | `rag_detect_followup` | Heuristic then model-based follow-up detection |
 | 7 | `rag_rewrite_query` | Rewrite a follow-up into a standalone query |
 | 8 | `rag_match_clarification` | Match a reply against pending options |
@@ -179,8 +188,8 @@ Two query sources, and the difference between them is the point:
   **30.6% section-level, 26.5% exact-entry**.
 
 That gap — 100% down to 31% — is the vocabulary-mismatch problem stated as a number, and
-it is the case the tree-walk fallback exists to recover. Run `--full` to measure how much
-of it the fallback actually wins back on your corpus.
+it is exactly what PageIndex exists to recover. `--full` runs both stages and measures how
+much of it PageIndex actually wins back on your corpus.
 
 Section-level and exact-entry rates are reported separately on purpose. The gap between
 them tells you whether retrieval is landing in the right neighbourhood and losing on the
