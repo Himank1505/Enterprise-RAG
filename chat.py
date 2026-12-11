@@ -1,8 +1,8 @@
 """
 Interactive REPL against the local pipeline.
 
-Needs rag.db (run ingest.py first) and Anthropic credentials. Credentials are
-resolved by the SDK: ANTHROPIC_API_KEY, or a profile from `ant auth login`.
+Needs rag.db (run ingest.py first) and Anthropic credentials, from .env, from
+the environment, or from an `ant auth login` profile.
 
 Usage:
     python chat.py [session_id]
@@ -16,6 +16,10 @@ Commands:
 import os
 import sys
 import uuid
+
+from load_env import load_env
+
+load_env()  # before all_functions, which reads the environment on import
 
 from all_functions import rag_query_v2
 
@@ -39,8 +43,9 @@ def main():
 
     if not have_credentials():
         print("No Anthropic credentials found.")
-        print("  Run:  ant auth login        (browser sign-in, no key to manage)")
-        print("  Or:   set ANTHROPIC_API_KEY")
+        print("  Put a key in .env:   ANTHROPIC_API_KEY=sk-ant-...")
+        print("  Or export it:        export ANTHROPIC_API_KEY=sk-ant-...")
+        print("  Or browser sign-in:  ant auth login")
         print()
         print("Retrieval works without credentials; answer generation does not.")
         print()

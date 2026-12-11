@@ -11,18 +11,31 @@ pip install -r requirements.txt
 
 ## 2. Credentials
 
-Browser sign-in is simplest — no key to create or store:
+Create an API key at [platform.claude.com](https://platform.claude.com) → API keys, then
+copy the template and paste it in:
 
 ```bash
-ant auth login
+cp .env.example .env
 ```
 
-The SDK finds that profile on its own; no environment variable needed. Alternatively set
-an API key from [platform.claude.com](https://platform.claude.com):
+```
+ANTHROPIC_API_KEY=sk-ant-...
+```
+
+`.env` is gitignored, so the key stays out of the repository. `.env.example` is tracked
+and must never contain a real key.
+
+`load_env.py` reads the file at startup — Python does not do this on its own. A real
+environment variable always wins over `.env`, so you can override one value for a single
+command:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+CLAUDE_MODEL=claude-haiku-5-5 python chat.py
 ```
+
+Two alternatives, if you prefer: export `ANTHROPIC_API_KEY` in your shell, or run
+`ant auth login` for a browser sign-in with no key to store. The SDK checks the
+environment first, then a stored profile.
 
 Retrieval, ingestion and the BM25 evaluation all work with no credentials at all. Only
 answer generation, follow-up detection, query rewriting and the tree walk call the model.
@@ -82,11 +95,11 @@ credentials needed and no model calls, so it is free to run.
 
 ## Configuration
 
-Copy `.env.example`. Everything has a working default.
+Copy `.env.example` to `.env`. Everything except the key has a working default.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | — | Only if not using `ant auth login` |
+| `ANTHROPIC_API_KEY` | — | Your API key. Put it in `.env` |
 | `CLAUDE_MODEL` | `claude-opus-5-5` | Model for every stage |
 | `RAG_DB_PATH` | `rag.db` | SQLite file |
 | `KB_PATH` | `knowledge_base.md` | Corpus the harness parses |

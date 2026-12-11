@@ -23,6 +23,10 @@ import re
 import sqlite3
 import sys
 
+from load_env import load_env
+
+load_env()
+
 SCHEMA = """
 DROP TABLE IF EXISTS kb_documents;
 DROP TABLE IF EXISTS kb_bm25_index;

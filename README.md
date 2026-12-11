@@ -10,8 +10,8 @@ file and the model is Claude, so the whole thing runs locally with nothing to ho
 
 ```bash
 pip install -r requirements.txt
-ant auth login        # or set ANTHROPIC_API_KEY
-python ingest.py      # knowledge_base.md -> rag.db
+cp .env.example .env    # then paste your ANTHROPIC_API_KEY into it
+python ingest.py        # knowledge_base.md -> rag.db
 python chat.py
 ```
 
@@ -110,6 +110,7 @@ src/01_rag_call_llm.py      Anthropic Messages API layer
 src/02_*.py … src/12_*.py   the pipeline, one function per file
 all_functions.py            generated: every function in one importable module
 build_module.py             generates all_functions.py from src/
+load_env.py                 reads .env at startup (stdlib, no dependency)
 ingest.py                   corpus -> rag.db (documents, BM25 index, stats, tree)
 chat.py                     interactive REPL
 validate_retrieval.py       retrieval evaluation harness

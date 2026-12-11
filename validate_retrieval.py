@@ -39,6 +39,10 @@ import re
 import sys
 import time
 
+from load_env import load_env
+
+load_env()
+
 KB_PATH = os.environ.get("KB_PATH", "knowledge_base.md")
 DB_PATH = os.environ.get("RAG_DB_PATH", "rag.db")
 QUERIES_PATH = os.environ.get("EVAL_QUERIES", "eval_queries.jsonl")
