@@ -53,7 +53,7 @@ def main():
     session_id = sys.argv[1] if len(sys.argv) > 1 else f"cli-{uuid.uuid4().hex[:8]}"
     model = os.environ.get("CLAUDE_MODEL", "claude-opus-5-5")
 
-    print(f"Modular RAG  ·  db={DB_PATH}  ·  model={model}")
+    print(f"Modular RAG   db={DB_PATH}   model={model}")
     print(f"session={session_id}   (/path, /reset, /quit)")
     print()
 
