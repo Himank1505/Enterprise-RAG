@@ -1,14 +1,18 @@
-# Modular RAG Pipeline
+# Enterprise RAG
 
-Retrieval-augmented generation for conversational Q&A over structured Markdown, built as
-small single-purpose functions: twelve pipeline stages over a store layer and a model
-layer.
+**Conversational RAG over structured Markdown: BM25 lexical retrieval with a PageIndex
+fallback — a two-level walk of the document's heading tree for when query and corpus share
+no vocabulary. No vector DB, no embeddings. Multi-turn follow-up rewriting and a
+clarification loop. Claude API + local SQLite.**
 
-Retrieval is hand-rolled — BM25 lexical scoring with a **PageIndex** fallback: a
-two-level walk of the document's own heading tree, where the model picks a section and
-then an entry within it. No vector database, no embedding model, no retrieval framework.
-The store is a SQLite file and the model is Claude, so the whole thing runs locally with
-nothing to host.
+Retrieval is hand-rolled. BM25 scores every document first; when its confidence is low,
+PageIndex takes over and walks the corpus's own heading tree — the model picks a section,
+then an entry within it. There is no vector database, no embedding model and no retrieval
+framework. The store is a SQLite file and the model is Claude, so the whole thing runs
+locally with nothing to host.
+
+The pipeline is twelve single-purpose stages over a store layer and a model layer, each
+independently deployable.
 
 ```bash
 pip install -r requirements.txt
