@@ -1,6 +1,6 @@
 def rag_detect_followup(args):
     # description: detect FOLLOWUP vs FRESH using heuristic first, LLM fallback
-    import json, os, requests
+    import json
     if not args or len(args) < 2:
         return {"type": "FRESH"}
 
@@ -26,10 +26,7 @@ def rag_detect_followup(args):
         if p in first_words:
             return {"type": "FOLLOWUP"}
 
-    # LLM fallback
-    VLLM_URL = os.environ.get("VLLM_URL", "http://localhost:8000/v1/chat/completions")
-    VLLM_MODEL = os.environ.get("VLLM_MODEL", "Qwen/Qwen3-VL-4B-Thinking")
-
+    # Model fallback, for the cases the heuristics cannot settle
     last_exchange = history[-2:] if len(history) >= 2 else history
     history_text = ""
     for i, msg in enumerate(last_exchange):
@@ -37,12 +34,8 @@ def rag_detect_followup(args):
         history_text += role + ": " + msg + "\n"
     prompt = "Classify the new message as FOLLOWUP (continuation of prior topic) or FRESH (new unrelated question). Reply with only FOLLOWUP or FRESH.\n\nHistory:\n" + history_text + "\nNew message: " + user_message + "\n\nClassification:"
 
-    try:
-        r = requests.post(VLLM_URL, json={"model": VLLM_MODEL, "messages": [{"role": "user", "content": prompt}], "stream": False, "temperature": 0.1, "max_tokens": 10, "chat_template_kwargs": {"enable_thinking": False}}, timeout=120)
-        result = r.json()["choices"][0]["message"]["content"].strip()
-        if "FOLLOWUP" in result.upper():
-            return {"type": "FOLLOWUP"}
-    except:
-        pass
+    result = rag_call_llm([prompt, "low", 16])["result"]
+    if "FOLLOWUP" in result.upper() and not result.startswith("["):
+        return {"type": "FOLLOWUP"}
 
     return {"type": "FRESH"}

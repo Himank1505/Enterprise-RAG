@@ -68,23 +68,27 @@ def rag_bm25_retrieve(args):
             norm = 1 - B + B * (doc_len / avg_dl) if avg_dl else 1
             score += term_idf * (term_tf * (K1 + 1)) / (term_tf + K1 * norm)
         if score > 0:
-            scores.append({"key": key, "score": score})
+            scores.append({
+                "key": key,
+                "score": score,
+                "section": doc.get("section") or "Unknown",
+                "question": doc.get("question") or key,
+            })
 
     scores.sort(key=lambda x: x["score"], reverse=True)
 
-    # Group by section
+    # Group by section. Section and question come from the indexed row rather
+    # than from parsing a composite key, so the key stays a stable identifier.
     matches = {}
     for item in scores[:10]:
-        key = item["key"]
-        if " > " in key:
-            section = key.split(" > ")[0]
-            question = key.split(" > ", 1)[1]
-        else:
-            section = "Unknown"
-            question = key
+        section = item["section"]
         if section not in matches:
             matches[section] = []
-        matches[section].append({"key": key, "question": question, "score": item["score"]})
+        matches[section].append({
+            "key": item["key"],
+            "question": item["question"],
+            "score": item["score"],
+        })
 
     top_score = scores[0]["score"] if scores else 0
     return {"matches_json": json.dumps(matches), "top_score": float(top_score)}

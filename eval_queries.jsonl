@@ -1,0 +1,49 @@
+{"query": "how many tongues can it speak", "key": "PC-6", "section": "Product & Capabilities"}
+{"query": "does it work on the phone", "key": "PC-1", "section": "Product & Capabilities"}
+{"query": "can it ring customers up by itself", "key": "PC-2", "section": "Product & Capabilities"}
+{"query": "what happens when it needs to pass me to a real person", "key": "PC-4", "section": "Product & Capabilities"}
+{"query": "can it actually do things or just talk", "key": "PC-5", "section": "Product & Capabilities"}
+{"query": "tell me about the company", "key": "GO-1", "section": "General Overview"}
+{"query": "what makes you better than the competition", "key": "GO-5", "section": "General Overview"}
+{"query": "how big are your typical customers", "key": "GO-6", "section": "General Overview"}
+{"query": "what if someone talks over it", "key": "CV-2", "section": "Conversational AI & Voice"}
+{"query": "what if it cannot make out what i said", "key": "CV-3", "section": "Conversational AI & Voice"}
+{"query": "can we pick how it sounds", "key": "CV-4", "section": "Conversational AI & Voice"}
+{"query": "is there an awkward pause before it replies", "key": "CV-5", "section": "Conversational AI & Voice"}
+{"query": "can it tell when a caller is annoyed", "key": "CV-6", "section": "Conversational AI & Voice"}
+{"query": "what did you build yourselves versus buy in", "key": "AI-2", "section": "AI & Technology"}
+{"query": "how locked in are you to outside vendors", "key": "AI-3", "section": "AI & Technology"}
+{"query": "can we bring our own models", "key": "AI-4", "section": "AI & Technology"}
+{"query": "how do you keep it from making stuff up", "key": "AI-8", "section": "AI & Technology"}
+{"query": "why no embeddings or a vector database", "key": "AI-11", "section": "AI & Technology"}
+{"query": "what happens if i ask something vague", "key": "AI-13", "section": "AI & Technology"}
+{"query": "does it plug into salesforce", "key": "EI-3", "section": "Enterprise Integration"}
+{"query": "can we keep it inside our own network", "key": "EI-5", "section": "Enterprise Integration"}
+{"query": "what if one of our backend systems goes down", "key": "EI-6", "section": "Enterprise Integration"}
+{"query": "do we need engineers to change the scripts", "key": "CE-1", "section": "Customization & Extensibility"}
+{"query": "how do we keep staging separate from production", "key": "CE-3", "section": "Customization & Extensibility"}
+{"query": "can it carry our own branding", "key": "CE-4", "section": "Customization & Extensibility"}
+{"query": "which country will our records sit in", "key": "DS-1", "section": "Data, Security & Privacy"}
+{"query": "will you train on our conversations", "key": "DS-2", "section": "Data, Security & Privacy"}
+{"query": "can we have everything wiped", "key": "DS-4", "section": "Data, Security & Privacy"}
+{"query": "what audits have you passed", "key": "DS-6", "section": "Data, Security & Privacy"}
+{"query": "is our stuff scrambled on disk", "key": "DS-8", "section": "Data, Security & Privacy"}
+{"query": "what downtime do you promise", "key": "PR-1", "section": "Performance & Reliability"}
+{"query": "how fast does it answer", "key": "PR-2", "section": "Performance & Reliability"}
+{"query": "what if a server dies mid call", "key": "PR-4", "section": "Performance & Reliability"}
+{"query": "what if we get a sudden rush of calls", "key": "PR-5", "section": "Performance & Reliability"}
+{"query": "how right does it get things", "key": "AO-1", "section": "Accuracy & Operations"}
+{"query": "how long until it stops being bad", "key": "AO-2", "section": "Accuracy & Operations"}
+{"query": "what if the documents are out of date", "key": "AO-5", "section": "Accuracy & Operations"}
+{"query": "how long to get up and running", "key": "IS-1", "section": "Implementation & Support"}
+{"query": "what do you need from our side", "key": "IS-2", "section": "Implementation & Support"}
+{"query": "can we try before we buy", "key": "IS-5", "section": "Implementation & Support"}
+{"query": "what happens to our data if we leave", "key": "IS-6", "section": "Implementation & Support"}
+{"query": "how much does it cost", "key": "CC-1", "section": "Cost & Commercial"}
+{"query": "do we have to sign up for a whole year", "key": "CC-3", "section": "Cost & Commercial"}
+{"query": "is it cheaper if we do a lot of volume", "key": "CC-4", "section": "Cost & Commercial"}
+{"query": "any surprise charges", "key": "CC-5", "section": "Cost & Commercial"}
+{"query": "should we just build this ourselves", "key": "CC-6", "section": "Cost & Commercial"}
+{"query": "whats coming next year", "key": "RS-1", "section": "Roadmap & Strategy"}
+{"query": "how often do you ship updates", "key": "RS-2", "section": "Roadmap & Strategy"}
+{"query": "what if you get bought or go under", "key": "RS-5", "section": "Roadmap & Strategy"}

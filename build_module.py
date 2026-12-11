@@ -54,8 +54,9 @@ def main():
         )
         blocks.append(banner + "\n" + body)
 
-    stdlib = sorted(i for i in imports if i != "requests")
-    third = sorted(i for i in imports if i == "requests")
+    THIRD_PARTY = {"anthropic", "requests"}
+    stdlib = sorted(i for i in imports if i not in THIRD_PARTY)
+    third = sorted(i for i in imports if i in THIRD_PARTY)
 
     parts = [HEADER, ""]
     parts += [f"import {i}" for i in stdlib]

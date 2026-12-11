@@ -42,3 +42,9 @@ desktop.ini
 scratch/
 tmp/
 *.log
+
+# Local database and generated evaluation output
+rag.db
+rag.db-journal
+validation_results*.csv
+validation_summary*.txt
